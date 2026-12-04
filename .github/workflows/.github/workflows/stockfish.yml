@@ -1,0 +1,23 @@
+name: Installer Stockfish
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Installer le moteur
+        run: |
+          npm install --prefix /tmp/chess stockfish@10.0.2
+          cp /tmp/chess/node_modules/stockfish/src/stockfish.js ./stockfish.js
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add stockfish.js
+          git commit -m "Install Stockfish"
+          git push
